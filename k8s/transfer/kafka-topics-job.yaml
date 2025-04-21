@@ -1,0 +1,19 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: transfer-kafka-init
+  namespace: default
+spec:
+  template:
+    spec:
+      containers:
+        - name: kafka-init
+          image: confluentinc/cp-kafka:7.4.0
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              kafka-topics --create --topic transfer.account --bootstrap-server kafka-service-1:9092 --partitions 3 --replication-factor 1 &&
+              kafka-topics --create --topic transfer.card --bootstrap-server kafka-service-1:9092 --partitions 3 --replication-factor 1 &&
+              kafka-topics --create --topic transfer.phone --bootstrap-server kafka-service-1:9092 --partitions 3 --replication-factor 1 &&
+              kafka-topics --create --topic suspicious-transfers.create --bootstrap-server kafka-service-1:9092 --partitions 3 --replication-factor 1
+      restartPolicy: OnFailure

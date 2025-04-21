@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+    name: transfer-app-config
+    namespace: default
+data:
+    SPRING_PROFILES_ACTIVE: "kubernetes"
+    SPRING_KAFKA_BOOTSTRAP_SERVERS: "kafka-service-1:9092"
+    SPRING_DATASOURCE_URL: "jdbc:postgresql://bank-db:5432/postgres?currentSchema=transfer"
+    SPRING_DATASOURCE_USERNAME: "postgres"
+    SPRING_KAFKA_CONSUMER_GROUP_ID: "transfer-group"
+    SPRING_KAFKA_CONSUMER_AUTO_OFFSET_RESET: "earliest"
+    kafka.topics.transfer-account: "transfer.account"
+    kafka.topics.transfer-card: "transfer.card"
+    kafka.topics.transfer-phone: "transfer.phone"
+    kafka.topics.suspicious-transfers-create: "suspicious-transfers.create"
+    kafka.topics.error-logs: "error.logs"
+    kafka.topics.audit-logs: "audit.logs"
