@@ -37,24 +37,14 @@ public class PassportServiceImplTest {
     @InjectMocks
     private PassportServiceImpl passportService;
 
-    private Passport passportSaved1;
-    private Passport passportSaved2;
-    private Passport passportNew;
+    private final Passport passportSaved1 = TestDataPassport.getSavedOne();
+    private final Passport passportSaved2 = TestDataPassport.getSavedTwo();
+    private final Passport passportNew = TestDataPassport.getNew();
 
-    private PassportDto passportDto1;
-    private PassportDto passportDto2;
-    private PassportDto passportDtoNew;
+    private final PassportDto passportDto1 = TestDataPassport.getDto(passportSaved1);
+    private final PassportDto passportDto2 = TestDataPassport.getDto(passportSaved2);
+    private final PassportDto passportDtoNew = TestDataPassport.getDto(passportNew);
 
-    @BeforeEach
-    public void setUp() {
-        passportSaved1 = TestDataPassport.getSavedOne();
-        passportSaved2 = TestDataPassport.getSavedTwo();
-        passportNew = TestDataPassport.getNew();
-
-        passportDto1 = TestDataPassport.getDto(passportSaved1);
-        passportDto2 = TestDataPassport.getDto(passportSaved2);
-        passportDtoNew = TestDataPassport.getDto(passportNew);
-    }
 
     @Test
     public void GetOne_Success() {

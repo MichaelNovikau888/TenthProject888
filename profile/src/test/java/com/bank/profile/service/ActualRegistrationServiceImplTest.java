@@ -33,25 +33,14 @@ public class ActualRegistrationServiceImplTest {
     @InjectMocks
     private ActualRegistrationServiceImpl registrationService;
 
-    private ActualRegistration regSaved1;
-    private ActualRegistration regSaved2;
-    private ActualRegistration regNew;
+    private final ActualRegistration regSaved1 = TestDataActualRegistration.getSavedOne();
+    private final ActualRegistration regSaved2 = TestDataActualRegistration.getSavedTwo();
+    private final ActualRegistration regNew = TestDataActualRegistration.getNew();
 
-    private RegistrationDto regDto1;
-    private RegistrationDto regDto2;
-    private RegistrationDto regDtoNew;
+    private final RegistrationDto regDto1 = TestDataActualRegistration.getDto(regSaved1);
+    private final RegistrationDto regDto2 = TestDataActualRegistration.getDto(regSaved2);
+    private final RegistrationDto regDtoNew = TestDataActualRegistration.getDto(regNew);
 
-    @BeforeEach
-    public void setUp() {
-
-        regSaved1 = TestDataActualRegistration.getSavedOne();
-        regSaved2 = TestDataActualRegistration.getSavedTwo();
-        regNew = TestDataActualRegistration.getNew();
-
-        regDto1 = TestDataActualRegistration.getDto(regSaved1);
-        regDto2 = TestDataActualRegistration.getDto(regSaved2);
-        regDtoNew = TestDataActualRegistration.getDto(regNew);
-    }
 
     @Test
     public void getOne_success() {

@@ -37,28 +37,15 @@ public class AccountDetailsServiceImplTest {
     @InjectMocks
     private AccountDetailsServiceImpl accountDetailsService;
 
-    private AccountDetails accSaved1;
-    private AccountDetails accSaved2;
-    private AccountDetails accNew;
+    private final AccountDetails accSaved1 = TestDataAccountDetails.getSavedOne();
+    private final AccountDetails accSaved2 = TestDataAccountDetails.getSavedTwo();
+    private final AccountDetails accNew = TestDataAccountDetails.getNew();
 
-    private AccountDetailsDto accDto1;
-    private AccountDetailsDto accDto2;
-    private AccountDetailsDto accDtoNew;
+    private final AccountDetailsDto accDto1 = TestDataAccountDetails.getDto(accSaved1);
+    private final AccountDetailsDto accDto2 = TestDataAccountDetails.getDto(accSaved2);
+    private final AccountDetailsDto accDtoNew = TestDataAccountDetails.getDto(accNew);
 
-    private ProfileDto profileDtoNew;
-
-    @BeforeEach
-    public void setUp() {
-        accSaved1 = TestDataAccountDetails.getSavedOne();
-        accSaved2 = TestDataAccountDetails.getSavedTwo();
-        accNew = TestDataAccountDetails.getNew();
-
-        accDto1 = TestDataAccountDetails.getDto(accSaved1);
-        accDto2 = TestDataAccountDetails.getDto(accSaved2);
-        accDtoNew = TestDataAccountDetails.getDto(accNew);
-
-        profileDtoNew = TestDataProfile.getDto(TestDataProfile.getNew());
-    }
+    private final ProfileDto profileDtoNew = TestDataProfile.getDto(TestDataProfile.getNew());
 
     @Test
     public void getOne_success() {

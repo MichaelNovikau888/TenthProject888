@@ -33,25 +33,13 @@ public class RegistrationServiceImplTest {
     @InjectMocks
     private RegistrationServiceImpl registrationService;
 
-    private Registration regSaved1;
-    private Registration regSaved2;
-    private Registration regNew;
+    private final Registration regSaved1 = TestDataRegistration.getSavedOne();
+    private final Registration regSaved2 = TestDataRegistration.getSavedTwo();
+    private final Registration regNew = TestDataRegistration.getNew();
 
-    private RegistrationDto regDto1;
-    private RegistrationDto regDto2;
-    private RegistrationDto regDtoNew;
-
-    @BeforeEach
-    public void setUp() {
-
-        regSaved1 = TestDataRegistration.getSavedOne();
-        regSaved2 = TestDataRegistration.getSavedTwo();
-        regNew = TestDataRegistration.getNew();
-
-        regDto1 = TestDataRegistration.getDto(regSaved1);
-        regDto2 = TestDataRegistration.getDto(regSaved2);
-        regDtoNew = TestDataRegistration.getDto(regNew);
-    }
+    private final RegistrationDto regDto1 = TestDataRegistration.getDto(regSaved1);
+    private final RegistrationDto regDto2 = TestDataRegistration.getDto(regSaved2);
+    private final RegistrationDto regDtoNew = TestDataRegistration.getDto(regNew);
 
     @Test
     public void getOne_success() {

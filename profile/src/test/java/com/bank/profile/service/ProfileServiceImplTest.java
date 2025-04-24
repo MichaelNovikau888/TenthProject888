@@ -46,25 +46,13 @@ public class ProfileServiceImplTest {
     @Mock
     private PassportService passportService;
 
-    private Profile profileSaved1;
-    private Profile profileSaved2;
-    private Profile profileNew;
+    private final Profile profileSaved1 = TestDataProfile.getSavedOne();
+    private final Profile profileSaved2 = TestDataProfile.getSavedTwo();
+    private final Profile profileNew = TestDataProfile.getNew();
 
-    private ProfileDto dto1;
-    private ProfileDto dto2;
-    private ProfileDto dtoNew;
-
-    @BeforeEach
-    public void setUp() {
-        profileSaved1 = TestDataProfile.getSavedOne();
-        profileSaved2 = TestDataProfile.getSavedTwo();
-
-        profileNew = TestDataProfile.getNew();
-
-        dto1 = TestDataProfile.getDto(profileSaved1);
-        dto2 = TestDataProfile.getDto(profileSaved2);
-        dtoNew = TestDataProfile.getDto(profileNew);
-    }
+    private final ProfileDto dto1 = TestDataProfile.getDto(profileSaved1);
+    private final ProfileDto dto2 = TestDataProfile.getDto(profileSaved2);
+    private final ProfileDto dtoNew = TestDataProfile.getDto(profileNew);
 
     @Test
     public void getOne_success() {
