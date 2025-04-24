@@ -35,22 +35,22 @@ public class ActualRegistrationServiceImplTest {
 
     private ActualRegistration regSaved1;
     private ActualRegistration regSaved2;
-    private ActualRegistration regTransient;
+    private ActualRegistration regNew;
 
     private RegistrationDto regDto1;
     private RegistrationDto regDto2;
-    private RegistrationDto regDtoTransient;
+    private RegistrationDto regDtoNew;
 
     @BeforeEach
     public void setUp() {
 
         regSaved1 = TestDataActualRegistration.getSavedOne();
         regSaved2 = TestDataActualRegistration.getSavedTwo();
-        regTransient = TestDataActualRegistration.getTransient();
+        regNew = TestDataActualRegistration.getNew();
 
         regDto1 = TestDataActualRegistration.getDto(regSaved1);
         regDto2 = TestDataActualRegistration.getDto(regSaved2);
-        regDtoTransient = TestDataActualRegistration.getDto(regTransient);
+        regDtoNew = TestDataActualRegistration.getDto(regNew);
     }
 
     @Test
@@ -80,11 +80,11 @@ public class ActualRegistrationServiceImplTest {
 
     @Test
     public void create_success() {
-        when(registrationMapper.toActualRegistration(regDtoTransient)).thenReturn(regTransient);
+        when(registrationMapper.toActualRegistration(regDtoNew)).thenReturn(regNew);
         when(registrationMapper.toDto(regSaved1)).thenReturn(regDto1);
-        when(registrationRepository.save(regTransient)).thenReturn(regSaved1);
+        when(registrationRepository.save(regNew)).thenReturn(regSaved1);
 
-        RegistrationDto result = registrationService.create(regDtoTransient);
+        RegistrationDto result = registrationService.create(regDtoNew);
 
         assertEquals(regDto1, result);
     }

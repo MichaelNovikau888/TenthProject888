@@ -1,7 +1,6 @@
 package com.bank.profile.service;
 
 import com.bank.profile.dto.PassportDto;
-import com.bank.profile.dto.RegistrationDto;
 import com.bank.profile.entity.Passport;
 import com.bank.profile.mapper.PassportMapper;
 import com.bank.profile.repository.PassportRepository;
@@ -40,21 +39,21 @@ public class PassportServiceImplTest {
 
     private Passport passportSaved1;
     private Passport passportSaved2;
-    private Passport passportTransient;
+    private Passport passportNew;
 
     private PassportDto passportDto1;
     private PassportDto passportDto2;
-    private PassportDto passportDtoTransient;
+    private PassportDto passportDtoNew;
 
     @BeforeEach
     public void setUp() {
         passportSaved1 = TestDataPassport.getSavedOne();
         passportSaved2 = TestDataPassport.getSavedTwo();
-        passportTransient = TestDataPassport.getTransient();
+        passportNew = TestDataPassport.getNew();
 
         passportDto1 = TestDataPassport.getDto(passportSaved1);
         passportDto2 = TestDataPassport.getDto(passportSaved2);
-        passportDtoTransient = TestDataPassport.getDto(passportTransient);
+        passportDtoNew = TestDataPassport.getDto(passportNew);
     }
 
     @Test
@@ -82,13 +81,13 @@ public class PassportServiceImplTest {
 
     @Test
     public void Create_Success() {
-        when(passportMapper.toEntity(passportDtoTransient)).thenReturn(passportTransient);
+        when(passportMapper.toEntity(passportDtoNew)).thenReturn(passportNew);
         when(passportMapper.toDto(passportSaved1)).thenReturn(passportDto1);
-        when(passportRepository.save(passportTransient)).thenReturn(passportSaved1);
-        when(registrationRepository.findById(passportTransient.getRegistration().getId()))
+        when(passportRepository.save(passportNew)).thenReturn(passportSaved1);
+        when(registrationRepository.findById(passportNew.getRegistration().getId()))
                 .thenReturn(Optional.of(passportSaved1.getRegistration()));
 
-        PassportDto result = passportService.create(passportDtoTransient);
+        PassportDto result = passportService.create(passportDtoNew);
 
         assertEquals(passportDto1, result);
     }

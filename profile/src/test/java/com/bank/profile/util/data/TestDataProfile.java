@@ -32,7 +32,7 @@ public class TestDataProfile {
                 .build();
     }
 
-    public static Profile getTransient() {
+    public static Profile getNew() {
         return Profile.builder()
                 .id(null)
                 .phoneNumber(79001234567L)

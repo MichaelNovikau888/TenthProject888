@@ -22,11 +22,11 @@ public class TestDataAccountDetails {
                 .build();
     }
 
-    public static AccountDetails getTransient() {
+    public static AccountDetails getNew() {
         return AccountDetails.builder()
                 .id(null)
                 .accountId(3L)
-                .profile(TestDataProfile.getTransient())
+                .profile(TestDataProfile.getNew())
                 .build();
     }
 

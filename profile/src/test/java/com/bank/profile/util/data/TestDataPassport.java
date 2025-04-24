@@ -46,7 +46,7 @@ public class TestDataPassport {
                 .build();
     }
 
-    public static Passport getTransient() {
+    public static Passport getNew() {
         return Passport.builder()
                 .id(null)
                 .series(1234)

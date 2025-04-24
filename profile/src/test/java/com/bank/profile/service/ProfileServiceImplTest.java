@@ -48,22 +48,22 @@ public class ProfileServiceImplTest {
 
     private Profile profileSaved1;
     private Profile profileSaved2;
-    private Profile profileTransient;
+    private Profile profileNew;
 
     private ProfileDto dto1;
     private ProfileDto dto2;
-    private ProfileDto dtoTransient;
+    private ProfileDto dtoNew;
 
     @BeforeEach
     public void setUp() {
         profileSaved1 = TestDataProfile.getSavedOne();
         profileSaved2 = TestDataProfile.getSavedTwo();
 
-        profileTransient = TestDataProfile.getTransient();
+        profileNew = TestDataProfile.getNew();
 
         dto1 = TestDataProfile.getDto(profileSaved1);
         dto2 = TestDataProfile.getDto(profileSaved2);
-        dtoTransient = TestDataProfile.getDto(profileTransient);
+        dtoNew = TestDataProfile.getDto(profileNew);
     }
 
     @Test
@@ -97,7 +97,7 @@ public class ProfileServiceImplTest {
         when(registrationService.create(any(RegistrationDto.class))).thenReturn(newRegistrationDto);
         when(passportService.create(any(PassportDto.class))).thenReturn(newPassportDto);
 
-        when(profileMapper.toEntity(any(ProfileDto.class))).thenReturn(profileTransient);
+        when(profileMapper.toEntity(any(ProfileDto.class))).thenReturn(profileNew);
         when(profileRepository.save(any(Profile.class))).thenReturn(profileSaved1);
         when(profileMapper.toDto(profileSaved1)).thenReturn(dto1);
 
@@ -109,11 +109,11 @@ public class ProfileServiceImplTest {
 
     @Test
     public void create_success() {
-        when(profileMapper.toEntity(any(ProfileDto.class))).thenReturn(profileTransient);
-        when(profileRepository.save(profileTransient)).thenReturn(profileSaved1);
+        when(profileMapper.toEntity(any(ProfileDto.class))).thenReturn(profileNew);
+        when(profileRepository.save(profileNew)).thenReturn(profileSaved1);
         when(profileMapper.toDto(profileSaved1)).thenReturn(dto1);
 
-        ProfileDto result = profileService.create(dtoTransient);
+        ProfileDto result = profileService.create(dtoNew);
 
         assertEquals(dto1, result);
     }
@@ -122,7 +122,7 @@ public class ProfileServiceImplTest {
     public void create_fail_uniqueSnils() {
         when(profileRepository.findBySnils(anyLong())).thenReturn(Optional.of(profileSaved1));
 
-        assertThrows(EntityNotUniqueException.class, () -> profileService.create(dtoTransient));
+        assertThrows(EntityNotUniqueException.class, () -> profileService.create(dtoNew));
     }
 
     @Test
@@ -130,7 +130,7 @@ public class ProfileServiceImplTest {
         when(profileRepository.findBySnils(anyLong())).thenReturn(Optional.empty());
         when(profileRepository.findByInn(anyLong())).thenReturn(Optional.of(profileSaved1));
 
-        assertThrows(EntityNotUniqueException.class, () -> profileService.create(dtoTransient));
+        assertThrows(EntityNotUniqueException.class, () -> profileService.create(dtoNew));
     }
 
     @Test

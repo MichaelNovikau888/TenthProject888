@@ -38,7 +38,7 @@ public class TestDataActualRegistration {
                 .build();
     }
 
-    public static ActualRegistration getTransient() {
+    public static ActualRegistration getNew() {
         return ActualRegistration.builder()
                 .id(null)
                 .country("Germany")

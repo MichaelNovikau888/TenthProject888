@@ -39,25 +39,25 @@ public class AccountDetailsServiceImplTest {
 
     private AccountDetails accSaved1;
     private AccountDetails accSaved2;
-    private AccountDetails accTransient;
+    private AccountDetails accNew;
 
     private AccountDetailsDto accDto1;
     private AccountDetailsDto accDto2;
-    private AccountDetailsDto accDtoTransient;
+    private AccountDetailsDto accDtoNew;
 
-    private ProfileDto newProfileDto;
+    private ProfileDto profileDtoNew;
 
     @BeforeEach
     public void setUp() {
         accSaved1 = TestDataAccountDetails.getSavedOne();
         accSaved2 = TestDataAccountDetails.getSavedTwo();
-        accTransient = TestDataAccountDetails.getTransient();
+        accNew = TestDataAccountDetails.getNew();
 
         accDto1 = TestDataAccountDetails.getDto(accSaved1);
         accDto2 = TestDataAccountDetails.getDto(accSaved2);
-        accDtoTransient = TestDataAccountDetails.getDto(accTransient);
+        accDtoNew = TestDataAccountDetails.getDto(accNew);
 
-        newProfileDto = TestDataProfile.getDto(TestDataProfile.getTransient());
+        profileDtoNew = TestDataProfile.getDto(TestDataProfile.getNew());
     }
 
     @Test
@@ -85,12 +85,12 @@ public class AccountDetailsServiceImplTest {
 
     @Test
     public void create_success() {
-        when(accountDetailsMapper.toEntity(accDtoTransient)).thenReturn(accTransient);
-        when(accountDetailsRepository.save(accTransient)).thenReturn(accSaved1);
+        when(accountDetailsMapper.toEntity(accDtoNew)).thenReturn(accNew);
+        when(accountDetailsRepository.save(accNew)).thenReturn(accSaved1);
         when(accountDetailsMapper.toDto(accSaved1)).thenReturn(accDto1);
-        when(profileService.createEmpty()).thenReturn(newProfileDto);
+        when(profileService.createEmpty()).thenReturn(profileDtoNew);
 
-        AccountDetailsDto result = accountDetailsService.create(accDtoTransient);
+        AccountDetailsDto result = accountDetailsService.create(accDtoNew);
 
         assertEquals(accDto1, result);
     }
