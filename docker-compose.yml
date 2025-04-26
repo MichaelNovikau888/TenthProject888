@@ -70,3 +70,17 @@ services:
       - D:/java/EighthProject/transfer/src/main/resources/prometheus.yml:/etc/resources/prometheus.yml:ro
     command:
       - '--config.file=/etc/resources/prometheus.yml'
+  grafana:
+    image: grafana/grafana:11.6.1
+    container_name: grafana
+    restart: unless-stopped
+    networks:
+      - kafka-net
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./grafana/data:/var/lib/grafana
+      - ./grafana/conf:/etc/grafana
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
