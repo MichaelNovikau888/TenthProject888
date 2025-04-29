@@ -30,21 +30,23 @@ public class TransferServiceImpl implements TransferService {
     private final CardTransferMapper cardTransferMapper;
     private final PhoneTransferMapper phoneTransferMapper;
     private final GlobalExceptionHandler exceptionHandler;
-    private final TransferProducer transferProducer; // Добавляем зависимость
+    private final TransferProducer transferProducer;
 
     @Override
     @Transactional
     public void saveAccountTransfer(AccountTransferDto dto) {
         try {
+            if (dto == null) {
+                log.error("Account transfer DTO is null");
+                throw new IllegalArgumentException("Account transfer DTO cannot be null");
+            }
             AccountTransfer transfer = accountTransferMapper.toEntity(dto);
             AccountTransfer savedTransfer = accountTransferRepository.save(transfer);
             log.info("Account transfer saved: ID={}", savedTransfer.getId());
-
-            // Обновляем DTO с ID и отправляем в suspicious-transfers.get
             AccountTransferDto savedDto = accountTransferMapper.toDto(savedTransfer);
             transferProducer.sendAccountTransferToSuspicious(savedDto);
         } catch (Exception e) {
-            log.error("Failed to save account transfer: accountNumber={}", dto.getAccountNumber());
+            log.error("Failed to save account transfer: accountNumber={}", dto != null ? dto.getAccountNumber() : "null");
             exceptionHandler.handleException(e, null);
             throw new RuntimeException("Failed to save account transfer", e);
         }
@@ -54,15 +56,17 @@ public class TransferServiceImpl implements TransferService {
     @Transactional
     public void saveCardTransfer(CardTransferDto dto) {
         try {
+            if (dto == null) {
+                log.error("Card transfer DTO is null");
+                throw new IllegalArgumentException("Card transfer DTO cannot be null");
+            }
             CardTransfer transfer = cardTransferMapper.toEntity(dto);
             CardTransfer savedTransfer = cardTransferRepository.save(transfer);
             log.info("Card transfer saved: ID={}", savedTransfer.getId());
-
-            // Обновляем DTO с ID и отправляем в suspicious-transfers.get
             CardTransferDto savedDto = cardTransferMapper.toDto(savedTransfer);
             transferProducer.sendCardTransferToSuspicious(savedDto);
         } catch (Exception e) {
-            log.error("Failed to save card transfer: cardNumber={}", dto.getCardNumber());
+            log.error("Failed to save card transfer: cardNumber={}", dto != null ? dto.getCardNumber() : "null");
             exceptionHandler.handleException(e, null);
             throw new RuntimeException("Failed to save card transfer", e);
         }
@@ -72,15 +76,17 @@ public class TransferServiceImpl implements TransferService {
     @Transactional
     public void savePhoneTransfer(PhoneTransferDto dto) {
         try {
+            if (dto == null) {
+                log.error("Phone transfer DTO is null");
+                throw new IllegalArgumentException("Phone transfer DTO cannot be null");
+            }
             PhoneTransfer transfer = phoneTransferMapper.toEntity(dto);
             PhoneTransfer savedTransfer = phoneTransferRepository.save(transfer);
             log.info("Phone transfer saved: ID={}", savedTransfer.getId());
-
-            // Обновляем DTO с ID и отправляем в suspicious-transfers.get
             PhoneTransferDto savedDto = phoneTransferMapper.toDto(savedTransfer);
             transferProducer.sendPhoneTransferToSuspicious(savedDto);
         } catch (Exception e) {
-            log.error("Failed to save phone transfer: phoneNumber={}", dto.getPhoneNumber());
+            log.error("Failed to save phone transfer: phoneNumber={}", dto != null ? dto.getPhoneNumber() : "null");
             exceptionHandler.handleException(e, null);
             throw new RuntimeException("Failed to save phone transfer", e);
         }
