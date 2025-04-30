@@ -65,7 +65,7 @@ class TransferProducerTest {
 
     private AuditDto createAuditDto() {
         AuditDto dto = new AuditDto();
-        dto.setId(1L);
+        dto.setId(TestConstants.ID);
         return dto;
     }
 
