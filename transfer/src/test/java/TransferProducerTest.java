@@ -33,6 +33,7 @@ class TransferProducerTest {
         accountTransferDto = createAccountTransferDto();
         cardTransferDto = createCardTransferDto();
         phoneTransferDto = createPhoneTransferDto();
+        auditDto = createAuditDto();
     }
 
     private AccountTransferDto createAccountTransferDto() {
@@ -59,6 +60,12 @@ class TransferProducerTest {
         dto.setPhoneNumber(TestConstants.PHONE_NUMBER);
         dto.setAmount(TestConstants.AMOUNT);
         dto.setAccountDetailsId(TestConstants.ACCOUNT_DETAILS_ID);
+        return dto;
+    }
+
+    private AuditDto createAuditDto() {
+        AuditDto dto = new AuditDto();
+        dto.setId(1L);
         return dto;
     }
 
