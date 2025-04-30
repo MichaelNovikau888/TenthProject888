@@ -71,8 +71,8 @@ class AuditServiceImplTest {
     private Audit createAudit() {
         Audit audit = new Audit();
         audit.setId(TestConstants.ID);
-        audit.setOperationType(OperationType.CREATE);
-        audit.setEntityType(EntityType.PHONE_TRANSFER);
+        audit.setOperationType(TestConstants.OPERATION_TYPE_CREATE);
+        audit.setEntityType(TestConstants.ENTITY_TYPE_PHONE_TRANSFER);
         audit.setEntityJson("{\"phoneNumber\":" + TestConstants.PHONE_NUMBER + "}");
         audit.setCreatedBy(TestConstants.SYSTEM_USER);
         audit.setCreatedAt(LocalDateTime.now());
@@ -82,8 +82,8 @@ class AuditServiceImplTest {
     private AuditDto createAuditDto() {
         AuditDto auditDto = new AuditDto();
         auditDto.setId(TestConstants.ID);
-        auditDto.setOperationType(OperationType.CREATE);
-        auditDto.setEntityType(EntityType.PHONE_TRANSFER);
+        auditDto.setOperationType(TestConstants.OPERATION_TYPE_CREATE);
+        auditDto.setEntityType(TestConstants.ENTITY_TYPE_PHONE_TRANSFER);
         auditDto.setEntityJson("{\"phoneNumber\":" + TestConstants.PHONE_NUMBER + "}");
         auditDto.setCreatedBy(TestConstants.SYSTEM_USER);
         auditDto.setCreatedAt(LocalDateTime.now());
